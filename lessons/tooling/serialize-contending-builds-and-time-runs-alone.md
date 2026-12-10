@@ -1,6 +1,6 @@
 # serialize-contending-builds-and-time-runs-alone
 
-**Rule:** When builds share one machine (yours, several agents' or a child's), run builds that contend for one lock or cache, such as a Cargo workspace, one at a time across every agent, and every timing or benchmark run alone on an idle machine; lock contention is an orchestration error, not a test failure.
+**Rule:** When builds share one machine (yours, several agents' or a child's), run builds that contend for one lock or cache (such as a Cargo target directory) one at a time across every agent, and every timing or benchmark run alone on an idle machine; lock contention is an orchestration error, not a test failure.
 
 **Why:** Parallel builds fight over the build-directory lock and look like test failures, and overlapping CPU or GPU work starves the program being measured.
 

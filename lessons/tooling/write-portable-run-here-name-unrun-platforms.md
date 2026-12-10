@@ -10,7 +10,7 @@
 
 **When:** Repos that target more than one platform.
 
-**Triggers:** writing a gate script or helper on one OS; writing a handoff with commands; about to write 'in Git Bash' or 'stop if the machine is not Windows'; claiming cross-platform support; code compiles for another backend but was never run there; making a run on all platforms a condition of finishing
+**Triggers:** writing a gate script or helper on one OS; writing a handoff with commands; about to write a platform-only instruction (such as 'in Git Bash' or 'stop if the machine is not Windows'); claiming cross-platform support; code compiles for another backend but was never run there; making a run on all platforms a condition of finishing
 
 **Related:** [never-hand-over-an-unrun-command](../claims-and-status/never-hand-over-an-unrun-command.md)
 

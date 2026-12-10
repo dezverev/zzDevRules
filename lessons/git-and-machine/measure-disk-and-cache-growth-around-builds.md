@@ -8,7 +8,7 @@
 
 **Limits:** A large inherited cache is a problem to inspect, not permission to grow it. Do not start a cache-management project, adopt another repo's thresholds as hard gates, or move the mess to another drive.
 
-**When:** Repos with large compiler caches, such as Rust/Cargo workspaces.
+**When:** Repos with large compiler or build caches.
 
 **Triggers:** about to do a cold build, a full gate or add a build profile; switching between local and pinned dependency mode; disk space is getting low; a build directory is already several gigabytes; incremental checks got slower without code changes; handing off after build-heavy work
 

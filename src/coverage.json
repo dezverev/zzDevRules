@@ -1262,7 +1262,7 @@
       "zzrules_theme": "engine",
       "zzrules_scope": "universal",
       "action": "adapted",
-      "into": "run-sibling-python-without-writing-pycache",
+      "into": "run-other-repos-tools-without-writing-into-them",
       "reason": null
     },
     {
@@ -3398,7 +3398,7 @@
       "zzrules_theme": "tooling-builds-repo",
       "zzrules_scope": "universal",
       "action": "adapted",
-      "into": "write-patch-scripts-to-files-not-heredocs",
+      "into": "run-multi-line-code-from-a-file",
       "reason": null
     },
     {
@@ -3422,7 +3422,7 @@
       "zzrules_theme": "tooling-builds-repo",
       "zzrules_scope": "universal",
       "action": "adapted",
-      "into": "guard-rm-rf-variables",
+      "into": "guard-recursive-deletes-of-computed-paths",
       "reason": null
     },
     {
@@ -3430,7 +3430,7 @@
       "zzrules_theme": "tooling-builds-repo",
       "zzrules_scope": "universal",
       "action": "adapted",
-      "into": "powershell-51-chain-with-exit-code-checks",
+      "into": "chain-commands-for-the-shell-that-runs-them",
       "reason": null
     },
     {
@@ -3438,7 +3438,7 @@
       "zzrules_theme": "tooling-builds-repo",
       "zzrules_scope": "universal",
       "action": "adapted",
-      "into": "run-python-from-powershell-via-here-string",
+      "into": "run-multi-line-code-from-a-file",
       "reason": null
     },
     {
@@ -3510,7 +3510,7 @@
       "zzrules_theme": "tooling-builds-repo",
       "zzrules_scope": "universal",
       "action": "adapted",
-      "into": "no-python-o-for-assert-checks",
+      "into": "never-run-checks-in-a-mode-that-strips-assertions",
       "reason": null
     },
     {
@@ -3518,7 +3518,7 @@
       "zzrules_theme": "tooling-builds-repo",
       "zzrules_scope": "universal",
       "action": "adapted",
-      "into": "strict-serde-tagged-enums-use-empty-struct-variants",
+      "into": "test-that-strict-decoding-rejects-unknown-fields",
       "reason": null
     },
     {
@@ -3550,7 +3550,7 @@
       "zzrules_theme": "tooling-builds-repo",
       "zzrules_scope": "universal",
       "action": "adapted",
-      "into": "never-chain-cargo-test-and-clippy",
+      "into": "run-each-check-as-its-own-command",
       "reason": null
     },
     {
@@ -3566,7 +3566,7 @@
       "zzrules_theme": "tooling-builds-repo",
       "zzrules_scope": "universal",
       "action": "adapted",
-      "into": "cargo-one-warm-target-and-lean-profiles",
+      "into": "build-in-the-existing-warm-profile-and-cache",
       "reason": null
     },
     {
@@ -3574,7 +3574,7 @@
       "zzrules_theme": "tooling-builds-repo",
       "zzrules_scope": "game-dev-general",
       "action": "adapted",
-      "into": "cargo-one-warm-target-and-lean-profiles",
+      "into": "build-in-the-existing-warm-profile-and-cache",
       "reason": null
     },
     {

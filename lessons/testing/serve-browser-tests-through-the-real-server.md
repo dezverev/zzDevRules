@@ -8,7 +8,7 @@
 
 **When:** Browser smoke or end-to-end tests of a web app, especially one using ES modules.
 
-**Triggers:** writing browser smoke tests for a static site; ES modules fail to load in tests but work in development; serving a build with python -m http.server or another generic server; the browser rejects scripts despite HTTP 200
+**Triggers:** writing browser smoke tests for a static site; ES modules fail to load in tests but work in development; serving a build with a generic static server (such as python -m http.server); the browser rejects scripts despite HTTP 200
 
 **Theme:** [Tests and automation](../../index/testing.md) · **Kind:** craft · **Strength:** incident-backed
 

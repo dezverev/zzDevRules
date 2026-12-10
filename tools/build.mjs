@@ -164,6 +164,18 @@ for (const [rel, content] of files) {
   if (rel.startsWith('provenance/')) continue;
   for (const re of FORBIDDEN) if (re.test(content)) errors.push(`${rel}: contains ${re}`);
 }
+// Language-agnostic: a language, toolchain or shell may appear in a lesson's rule, When or triggers only inside
+// parentheses, as an example; never in its id. Why, Check, Limits and the incidents may name the real tool.
+const TOOLCHAIN = /\b(cargo|crates?|rust|rustc|rustfmt|clippy|serde|include_str|include_bytes|python3?|cpython|pycache|pythonoptimize|pip|npm|yarn|pnpm|gradle|maven|msbuild|dotnet|powershell|bash|zsh|set-content|wgsl|wgpu|blender|unity|pillow|playwright)\b/i;
+const outsideParens = (s) => { let t = String(s ?? ''), prev; do { prev = t; t = t.replace(/\([^()]*\)/g, ''); } while (t !== prev); return t; };
+for (const l of lessons) {
+  if (TOOLCHAIN.test(l.id.replace(/-/g, ' '))) errors.push(`${l.id}: id names a language or tool`);
+  for (const [f, v] of [['rule', l.rule], ['when', l.when], ...l.triggers.map((t) => ['trigger', t])]) {
+    const m = outsideParens(v).match(TOOLCHAIN);
+    if (m) errors.push(`${l.id}: ${f} names '${m[0]}' outside parentheses: ${one(v)}`);
+  }
+}
+
 // Every relative link in generated files resolves.
 for (const [rel, content] of files) {
   for (const m of content.matchAll(/\]\(([^)#\s]+)\)/g)) {

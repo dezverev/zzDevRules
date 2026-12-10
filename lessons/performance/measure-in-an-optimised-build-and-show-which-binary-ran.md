@@ -10,7 +10,7 @@
 
 **Triggers:** the owner reports a number that disagrees with profiling; launching through a launcher, script or alias; about to take performance numbers; running the default build or run command without a profile; handing the owner a debug build to judge speed or responsiveness
 
-**Related:** [check-the-witness-is-valid-for-this-build-and-mode](../verification/check-the-witness-is-valid-for-this-build-and-mode.md), [cargo-one-warm-target-and-lean-profiles](../tooling/cargo-one-warm-target-and-lean-profiles.md), [measure-performance-on-the-exact-build-before-showing](../performance/measure-performance-on-the-exact-build-before-showing.md)
+**Related:** [check-the-witness-is-valid-for-this-build-and-mode](../verification/check-the-witness-is-valid-for-this-build-and-mode.md), [build-in-the-existing-warm-profile-and-cache](../tooling/build-in-the-existing-warm-profile-and-cache.md), [measure-performance-on-the-exact-build-before-showing](../performance/measure-performance-on-the-exact-build-before-showing.md)
 
 **Theme:** [Performance measurement and optimisation](../../index/performance.md) · **Kind:** craft · **Strength:** incident-backed
 

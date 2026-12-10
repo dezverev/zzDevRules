@@ -6,7 +6,7 @@
 
 **Check:** The diagnosis quotes the first error the invocation printed and says whether later errors follow from it.
 
-**Triggers:** a test command reports no tests found; a gate fails with a long list of errors; a JavaScript or WebAssembly test run fails unexpectedly; a build or tool prints many errors after one early one
+**Triggers:** a test command reports no tests found; a gate fails with a long list of errors; a test run fails unexpectedly with a long cascade of errors; a build or tool prints many errors after one early one
 
 **Theme:** [Diagnosis and root cause](../../index/diagnosis.md) · **Kind:** conduct · **Strength:** incident-backed
 

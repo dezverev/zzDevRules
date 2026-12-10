@@ -56,6 +56,7 @@ zzRules lessons: 895 — adapted 561, merged into another lesson 52, dropped 282
 | [budget-cost-driving-choices-before-integrating-them](../lessons/performance/budget-cost-driving-choices-before-integrating-them.md) | budget-cost-driving-choices-before-integrating-them, movement-work-follows-kernel-then-playable-slice-order |
 | [budget-new-work-on-a-critical-path-before-building-it](../lessons/performance/budget-new-work-on-a-critical-path-before-building-it.md) | budget-the-simulation-step-before-adding-work, budget-a-layer-or-effect-within-the-frame-before-building-it |
 | [build-candidates-beside-promote-on-approval](../lessons/preserving-work/build-candidates-beside-promote-on-approval.md) | build-candidates-beside-promote-on-approval, new-content-gets-its-own-identity, get-explicit-approval-for-material-changes-before-installing |
+| [build-in-the-existing-warm-profile-and-cache](../lessons/tooling/build-in-the-existing-warm-profile-and-cache.md) | keep-cargo-builds-normal-and-lean, build-in-warm-profile-and-single-target |
 | [build-infrastructure-only-when-the-running-thing-needs-it](../lessons/delivery/build-infrastructure-only-when-the-running-thing-needs-it.md) | build-infrastructure-only-when-the-running-thing-needs-it, first-opponent-fightable-before-ai-infrastructure, one-real-behaviour-on-screen-before-a-renderer-framework, no-networking-until-the-owner-selects-multiplayer, choose-actual-scale-before-large-world-machinery |
 | [build-on-references-and-accepted-work](../lessons/grounding/build-on-references-and-accepted-work.md) | build-on-owner-references-and-accepted-work |
 | [build-scripts-fail-loudly](../lessons/tooling/build-scripts-fail-loudly.md) | blender-scripts-fail-loudly, run-blender-headless-with-exit-code-flag |
@@ -69,7 +70,7 @@ zzRules lessons: 895 — adapted 561, merged into another lesson 52, dropped 282
 | [capped-rates-hide-headroom](../lessons/performance/capped-rates-hide-headroom.md) | vsync-capped-numbers-hide-headroom |
 | [capture-pixels-only-after-a-fresh-frame](../lessons/testing/capture-pixels-only-after-a-fresh-frame.md) | require-a-fresh-presented-frame-before-a-pixel-capture |
 | [capture-the-whole-lifetime-not-the-ending](../lessons/observability/capture-the-whole-lifetime-not-the-ending.md) | capture-the-whole-lifetime-not-the-ending |
-| [cargo-one-warm-target-and-lean-profiles](../lessons/tooling/cargo-one-warm-target-and-lean-profiles.md) | keep-cargo-builds-normal-and-lean, build-in-warm-profile-and-single-target |
+| [chain-commands-for-the-shell-that-runs-them](../lessons/tooling/chain-commands-for-the-shell-that-runs-them.md) | powershell-51-chain-with-exit-code-checks |
 | [change-a-shared-library-in-its-repo-and-pin-the-release](../lessons/reuse-and-dependencies/change-a-shared-library-in-its-repo-and-pin-the-release.md) | make-an-authorized-engine-change-in-zzrs3d-with-a-witness, never-complete-on-local-mode-or-a-pending-engine-release |
 | [cheap-automated-checks-before-expensive-rounds](../lessons/testing/cheap-automated-checks-before-expensive-rounds.md) | cheap-automated-checks-before-expensive-rounds |
 | [check-handed-off-tables-numerically](../lessons/verification/check-handed-off-tables-numerically.md) | check-handed-off-keyframes-numerically |
@@ -170,7 +171,7 @@ zzRules lessons: 895 — adapted 561, merged into another lesson 52, dropped 282
 | [grant-the-file-boundary-the-delegated-fix-needs](../lessons/delegation/grant-the-file-boundary-the-delegated-fix-needs.md) | grant-the-file-boundary-the-delegated-fix-needs |
 | [ground-each-consequential-change-in-measured-evidence](../lessons/diagnosis/ground-each-consequential-change-in-measured-evidence.md) | ground-each-consequential-change-in-measured-evidence |
 | [ground-models-in-primary-sources](../lessons/grounding/ground-models-in-primary-sources.md) | ground-models-in-primary-sources, look-up-published-method-definitions |
-| [guard-rm-rf-variables](../lessons/tooling/guard-rm-rf-variables.md) | guard-rm-rf-variables |
+| [guard-recursive-deletes-of-computed-paths](../lessons/tooling/guard-recursive-deletes-of-computed-paths.md) | guard-rm-rf-variables |
 | [hand-off-with-a-reproducible-record](../lessons/delivery/hand-off-with-a-reproducible-record.md) | hand-off-with-a-reproducible-record |
 | [hand-over-files-and-features-with-full-path-and-how-to-use](../lessons/delivery/hand-over-files-and-features-with-full-path-and-how-to-use.md) | hand-over-files-and-features-with-full-path-and-how-to-use |
 | [handle-an-approval-and-a-defect-in-the-same-message](../lessons/decisions/handle-an-approval-and-a-defect-in-the-same-message.md) | handle-an-approval-and-a-defect-in-the-same-message |
@@ -241,12 +242,12 @@ zzRules lessons: 895 — adapted 561, merged into another lesson 52, dropped 282
 | [named-trade-off-is-not-a-bug](../lessons/scope/named-trade-off-is-not-a-bug.md) | named-trade-off-is-not-a-bug |
 | [networked-work-needs-real-clients-on-a-real-server](../lessons/verification/networked-work-needs-real-clients-on-a-real-server.md) | networked-work-needs-real-clients-on-a-real-server |
 | [never-buy-performance-by-lowering-quality](../lessons/scope/never-buy-performance-by-lowering-quality.md) | never-buy-frame-time-by-lowering-quality |
-| [never-chain-cargo-test-and-clippy](../lessons/tooling/never-chain-cargo-test-and-clippy.md) | never-chain-cargo-test-and-clippy |
 | [never-hand-over-an-unrun-command](../lessons/claims-and-status/never-hand-over-an-unrun-command.md) | never-hand-over-an-unrun-command |
 | [never-hard-code-the-outcome-under-test](../lessons/verification/never-hard-code-the-outcome-under-test.md) | never-script-the-outcome-and-call-it-physics |
 | [never-invent-a-requirement-or-gate](../lessons/scope/never-invent-a-requirement-or-gate.md) | never-invent-a-requirement-or-gate, never-invent-a-renderer-target-or-limit, wgpu-request-the-limits-and-features-the-design-needs |
 | [never-offer-a-stand-in-for-the-requested-thing](../lessons/delivery/never-offer-a-stand-in-for-the-requested-thing.md) | never-offer-a-stand-in-for-the-requested-thing |
 | [never-poll-background-tasks](../lessons/delegation/never-poll-background-tasks.md) | never-poll-background-tasks |
+| [never-run-checks-in-a-mode-that-strips-assertions](../lessons/tooling/never-run-checks-in-a-mode-that-strips-assertions.md) | no-python-O-for-assert-checks |
 | [never-show-known-broken-work-as-progress](../lessons/delivery/never-show-known-broken-work-as-progress.md) | never-show-known-broken-work-as-progress |
 | [never-take-over-the-owners-desktop](../lessons/git-and-machine/never-take-over-the-owners-desktop.md) | never-take-over-the-owners-desktop |
 | [never-weaken-a-check-to-make-it-pass](../lessons/verification/never-weaken-a-check-to-make-it-pass.md) | never-weaken-a-check-to-make-it-pass, never-reroll-or-reframe-for-a-score |
@@ -254,7 +255,6 @@ zzRules lessons: 895 — adapted 561, merged into another lesson 52, dropped 282
 | [no-generic-infrastructure-before-a-second-consumer](../lessons/reuse-and-dependencies/no-generic-infrastructure-before-a-second-consumer.md) | no-generic-infrastructure-before-a-second-consumer |
 | [no-measurement-or-qualification-platform-instead-of-the-fix](../lessons/diagnosis/no-measurement-or-qualification-platform-instead-of-the-fix.md) | no-measurement-or-qualification-platform-instead-of-the-fix |
 | [no-optimization-campaign-before-it-runs](../lessons/performance/no-optimization-campaign-before-it-runs.md) | no-optimization-campaign-before-it-runs |
-| [no-python-o-for-assert-checks](../lessons/tooling/no-python-o-for-assert-checks.md) | no-python-O-for-assert-checks |
 | [no-silent-assists-handicaps-or-new-rules](../lessons/scope/no-silent-assists-handicaps-or-new-rules.md) | no-silent-ai-handicaps-assists-or-new-gameplay-rules |
 | [no-storage-or-build-management-machinery](../lessons/git-and-machine/no-storage-or-build-management-machinery.md) | no-storage-or-build-management-machinery |
 | [no-unapproved-design-in-assertions](../lessons/testing/no-unapproved-design-in-assertions.md) | no-unapproved-design-in-assertions |
@@ -301,7 +301,6 @@ zzRules lessons: 895 — adapted 561, merged into another lesson 52, dropped 282
 | [plugin-registration-touches-ui-only](../lessons/preserving-work/plugin-registration-touches-ui-only.md) | workshop-registration-is-ui-only |
 | [port-behaviour-not-code-structure](../lessons/reuse-and-dependencies/port-behaviour-not-code-structure.md) | port-behaviour-not-code-structure, rebuild-reference-look-from-owned-vocabulary |
 | [portable-scripts-one-platform-boundary](../lessons/tooling/portable-scripts-one-platform-boundary.md) | portable-scripts-one-platform-boundary |
-| [powershell-51-chain-with-exit-code-checks](../lessons/tooling/powershell-51-chain-with-exit-code-checks.md) | powershell-51-chain-with-exit-code-checks |
 | [precompute-static-data-offline-and-load-it-verified](../lessons/data-pipelines/precompute-static-data-offline-and-load-it-verified.md) | cook-static-map-data-offline-minimally, cook-imported-content-offline-admit-verified |
 | [preflight-generated-names-and-read-back-what-was-stored](../lessons/tooling/preflight-generated-names-and-read-back-what-was-stored.md) | preflight-generated-blender-identifiers, drive-rig-custom-properties-and-read-drivers-back |
 | [preserve-behaviour-when-bringing-over-or-extracting](../lessons/reuse-and-dependencies/preserve-behaviour-when-bringing-over-or-extracting.md) | preserve-behaviour-when-bringing-over-or-extracting, extraction-keeps-the-consumers-precision-formats-and-cost, trace-the-actual-path-and-record-divergences-before-extracting |
@@ -374,8 +373,9 @@ zzRules lessons: 895 — adapted 561, merged into another lesson 52, dropped 282
 | [route-models-by-operation](../lessons/delegation/route-models-by-operation.md) | route-models-by-operation |
 | [rule-out-timer-and-chart-artefacts-before-chasing-spikes](../lessons/performance/rule-out-timer-and-chart-artefacts-before-chasing-spikes.md) | rule-out-timer-and-chart-artefacts-before-chasing-spikes |
 | [run-correctness-tests-in-the-optimised-profile](../lessons/testing/run-correctness-tests-in-the-optimised-profile.md) | run-gpu-shader-tests-in-the-optimised-profile-too |
-| [run-python-from-powershell-via-here-string](../lessons/tooling/run-python-from-powershell-via-here-string.md) | run-python-from-powershell-via-here-string |
-| [run-sibling-python-without-writing-pycache](../lessons/git-and-machine/run-sibling-python-without-writing-pycache.md) | run-sibling-python-without-writing-pycache |
+| [run-each-check-as-its-own-command](../lessons/tooling/run-each-check-as-its-own-command.md) | never-chain-cargo-test-and-clippy |
+| [run-multi-line-code-from-a-file](../lessons/tooling/run-multi-line-code-from-a-file.md) | write-patch-scripts-to-files-not-heredocs, run-python-from-powershell-via-here-string |
+| [run-other-repos-tools-without-writing-into-them](../lessons/git-and-machine/run-other-repos-tools-without-writing-into-them.md) | run-sibling-python-without-writing-pycache |
 | [run-the-ordinary-action-yourself-before-handing-over](../lessons/delivery/run-the-ordinary-action-yourself-before-handing-over.md) | run-the-ordinary-action-yourself-before-handing-over, walk-real-routes-before-owner-launch |
 | [sample-faster-than-half-the-period](../lessons/observability/sample-faster-than-half-the-period.md) | sample-faster-than-half-the-period |
 | [save-every-review-round-in-full](../lessons/review/save-every-review-round-in-full.md) | save-every-critic-round-in-full-before-moving-on |
@@ -409,7 +409,6 @@ zzRules lessons: 895 — adapted 561, merged into another lesson 52, dropped 282
 | [stop-at-the-agreed-result](../lessons/scope/stop-at-the-agreed-result.md) | stop-at-the-agreed-result |
 | [stop-patching-a-dead-end-and-restart](../lessons/iteration/stop-patching-a-dead-end-and-restart.md) | stop-patching-a-dead-end-and-restart |
 | [stop-when-a-key-decision-appears-mid-implementation](../lessons/decisions/stop-when-a-key-decision-appears-mid-implementation.md) | stop-when-a-key-decision-appears-mid-implementation |
-| [strict-serde-tagged-enums-use-empty-struct-variants](../lessons/state-and-protocols/strict-serde-tagged-enums-use-empty-struct-variants.md) | strict-serde-tagged-enums-use-empty-struct-variants |
 | [surface-conflicts-with-approved-parts-or-given-inputs](../lessons/decisions/surface-conflicts-with-approved-parts-or-given-inputs.md) | surface-conflicts-with-approved-elements-instead-of-working-around, never-scale-a-car-model-to-fit-the-physics |
 | [sweep-a-new-parameter-through-its-whole-range](../lessons/testing/sweep-a-new-parameter-through-its-whole-range.md) | sweep-sliders-in-the-real-renderer, check-moving-parts-and-fitted-gear-through-full-travel |
 | [sync-and-check-branch-before-auditing-a-repo](../lessons/grounding/sync-and-check-branch-before-auditing-a-repo.md) | sync-and-check-branch-before-auditing-a-repo |
@@ -418,6 +417,7 @@ zzRules lessons: 895 — adapted 561, merged into another lesson 52, dropped 282
 | [test-a-checkers-candidate-filter-not-only-its-decision](../lessons/testing/test-a-checkers-candidate-filter-not-only-its-decision.md) | uv-overlap-check-uses-2d-broad-phase |
 | [test-browser-builds-in-several-engines-with-cold-caches](../lessons/testing/test-browser-builds-in-several-engines-with-cold-caches.md) | test-browser-ports-in-firefox-and-chrome-with-cold-shader-caches |
 | [test-stateful-behaviour-from-a-real-start](../lessons/testing/test-stateful-behaviour-from-a-real-start.md) | test-handling-from-rest-through-linked-manoeuvres |
+| [test-that-strict-decoding-rejects-unknown-fields](../lessons/state-and-protocols/test-that-strict-decoding-rejects-unknown-fields.md) | strict-serde-tagged-enums-use-empty-struct-variants |
 | [test-the-artifact-each-target-consumes](../lessons/testing/test-the-artifact-each-target-consumes.md) | validate-shaders-on-real-backends-and-the-consumed-artifact |
 | [test-two-save-reopen-round-trips](../lessons/testing/test-two-save-reopen-round-trips.md) | test-two-save-reopen-round-trips |
 | [test-ui-at-small-and-resized-windows](../lessons/ui-and-ux/test-ui-at-small-and-resized-windows.md) | test-ui-at-small-and-resized-windows |
@@ -454,7 +454,6 @@ zzRules lessons: 895 — adapted 561, merged into another lesson 52, dropped 282
 | [when-the-owner-asks-why-nothing-runs-do-the-integration](../lessons/delivery/when-the-owner-asks-why-nothing-runs-do-the-integration.md) | when-the-owner-asks-why-nothing-runs-do-the-integration |
 | [write-a-reference-card-before-designing-a-port](../lessons/reuse-and-dependencies/write-a-reference-card-before-designing-a-port.md) | write-a-reference-card-before-designing-a-port, trace-the-reference-interaction-not-its-look |
 | [write-and-freeze-the-implementation-contract](../lessons/delegation/write-and-freeze-the-implementation-contract.md) | write-and-freeze-the-implementation-contract |
-| [write-patch-scripts-to-files-not-heredocs](../lessons/tooling/write-patch-scripts-to-files-not-heredocs.md) | write-patch-scripts-to-files-not-heredocs |
 | [write-portable-run-here-name-unrun-platforms](../lessons/tooling/write-portable-run-here-name-unrun-platforms.md) | write-portable-run-here-name-unrun-platforms |
 | [write-requested-postmortems-at-once-in-the-erring-repo](../lessons/decisions/write-requested-postmortems-at-once-in-the-erring-repo.md) | write-requested-postmortems-at-once-in-the-erring-repo |
 | [write-the-finish-line-from-the-diff-before-verifying](../lessons/scope/write-the-finish-line-from-the-diff-before-verifying.md) | write-the-finish-line-from-the-diff-before-verifying |

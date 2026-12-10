@@ -6,7 +6,7 @@
 
 **Check:** The report lists what the audit covers and what it omits, with no implicit float tolerance or ignored keys.
 
-**Limits:** In Python 3.0 == 3 and True == 1: check types explicitly where a schema requires them.
+**Limits:** Equality is often looser than the schema (in Python, 3.0 == 3 and True == 1): check types explicitly where a schema requires them.
 
 **Triggers:** writing a state fingerprint or preservation audit; comparing a live session with a saved file; claiming state was preserved; an audit reports unexpected differences after reopening; comparing JSON-loaded values with in-memory data
 

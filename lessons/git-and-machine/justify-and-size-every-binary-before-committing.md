@@ -1,6 +1,6 @@
 # justify-and-size-every-binary-before-committing
 
-**Rule:** Before committing binaries, follow the repo's storage convention, state each binary's purpose and raw and compressed size, record bundle sizes, move to Git LFS when the agreed trigger fires, and never trim, split or relocate assets to dodge a size limit.
+**Rule:** Before committing binaries, follow the repo's storage convention, state each binary's purpose and raw and compressed size, record bundle sizes, move to large-file storage (such as Git LFS) when the agreed trigger fires, and never trim, split or relocate assets to dodge a size limit.
 
 **Why:** Binary history is permanent and every clone pays for it, while workarounds for a size limit degrade the content or break its layout.
 
