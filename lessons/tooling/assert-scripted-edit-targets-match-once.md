@@ -4,9 +4,9 @@
 
 **Why:** Short targets match more than one place, free-hand replacements miss silently, and formatters reflow code so exact strings stop matching.
 
-**Check:** Each replacement asserted count == 1; grep or git diff --stat afterwards shows only the intended lines; python -m py_compile passes after patching Python; an editor tool gets a fresh read after any shell edit.
+**Check:** Each replacement asserted count == 1; grep or git diff --stat afterwards shows only the intended lines; the patched file still parses (the language's compile or syntax check); an editor tool gets a fresh read after any shell edit.
 
-**Triggers:** editing a large source file by string replacement; patching a script of thousands of lines; the edit target is a common one-liner such as an early return; ran cargo fmt or another formatter between scripted edits; an exact-string replace stopped matching; checking that an automated edit landed where intended
+**Triggers:** editing a large source file by string replacement; patching a script of thousands of lines; the edit target is a common one-liner such as an early return; ran a formatter between scripted edits; an exact-string replace stopped matching; checking that an automated edit landed where intended
 
 **Theme:** [Shells, scripts and builds](../../index/tooling.md) · **Kind:** craft · **Strength:** incident-backed
 

@@ -1,6 +1,6 @@
 # preserve-bytes-when-scripts-write-text
 
-**Rule:** When a script writes text files, set UTF-8 explicitly, keep each file's line endings, never rewrite with Windows PowerShell's Set-Content -Encoding utf8 (it adds a BOM), build Windows paths with raw strings or chr(92), and scan the output for control characters.
+**Rule:** When a script writes text files, set UTF-8 explicitly, keep each file's line endings, avoid writers that add a BOM (such as Windows PowerShell's Set-Content -Encoding utf8), write backslash paths as raw or escaped strings, and scan the output for control characters.
 
 **Why:** Default encodings and newline handling differ by platform, so a small scripted edit can change every byte of a file or plant invisible characters.
 
@@ -8,7 +8,7 @@
 
 **When:** Scripts that write text files, especially on Windows.
 
-**Triggers:** rewriting source files from Python on Windows; editing CRLF files with a script; rewriting a file from PowerShell; writing Windows paths into generated docs or code; about to commit text a script generated; git diff shows the whole file changed after a small scripted edit
+**Triggers:** rewriting source files from a script on Windows; editing CRLF files with a script; rewriting a file from a shell command; writing Windows paths into generated docs or code; about to commit text a script generated; git diff shows the whole file changed after a small scripted edit
 
 **Theme:** [Shells, scripts and builds](../../index/tooling.md) · **Kind:** craft · **Strength:** incident-backed
 

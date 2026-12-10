@@ -45,7 +45,13 @@ does not. Change only what ties them to games and this studio.
   frameworks and upstream dependencies. Crate → package or module. Frame time → latency, throughput or the relevant
   cost. Playable → usable ("NOT PLAYABLE YET" → "NOT WORKING YET"). Visual critic → reviewer. Renders, captures →
   output (screens, pages, generated files, responses), keeping "visual" where the lesson really is about something
-  people look at. Keep a tool's name (git, Cargo, PowerShell, Python) when the lesson is about that tool.
+  people look at. Git is the one tool named freely: the git lessons are about git itself.
+- **Language-agnostic.** State the rule for any language, toolchain and shell. A specific tool (Cargo, rustfmt,
+  Python, PowerShell, npm) appears in the rule, When or triggers only in parentheses as an example, ideally beside the
+  general term ("the project's shared build directory (in Cargo, the one target directory)"), and never in the id.
+  Why, Check, Limits and the incidents may name the real tool: that is what happened. A lesson that is only one
+  tool's trap is rewritten around the principle it shows, or dropped if there is none. `tools/build.mjs --check`
+  enforces the rule, When, triggers and id part.
 - **Agent-specific lessons stay.** Compaction, subagents, handoffs and an agent driving the owner's machine are normal
   in development now; keep them, worded for any agent and harness.
 - **No studio details.** No repo or project names (anything `zz…`, game or character names), people, session ids,

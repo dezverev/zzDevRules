@@ -2269,7 +2269,7 @@
       "triggers": [
         "a test command reports no tests found",
         "a gate fails with a long list of errors",
-        "a JavaScript or WebAssembly test run fails unexpectedly",
+        "a test run fails unexpectedly with a long cascade of errors",
         "a build or tool prints many errors after one early one"
       ],
       "examples": [
@@ -3162,7 +3162,7 @@
       "rule": "Compare saved or live state semantically (canonicalise both sides, normalise IDs stably, compare exactly and type-sensitively, list explicit allowances) and state what each fingerprint covers; a matching hash is not 'all state unchanged'.",
       "why": "Naive comparisons both invent and miss differences, and a fingerprint silently omits whatever it was not built to cover.",
       "check": "The report lists what the audit covers and what it omits, with no implicit float tolerance or ignored keys.",
-      "limits": "In Python 3.0 == 3 and True == 1: check types explicitly where a schema requires them.",
+      "limits": "Equality is often looser than the schema (in Python, 3.0 == 3 and True == 1): check types explicitly where a schema requires them.",
       "when": null,
       "triggers": [
         "writing a state fingerprint or preservation audit",
@@ -6783,7 +6783,7 @@
       "id": "commit-pinned-releases-not-sibling-checkouts",
       "theme": "reuse-and-dependencies",
       "rule": "Make committed builds pin released versions of shared dependencies with a coherent lockfile and one version of any library whose types cross between packages; building against a sibling checkout through a path dependency is local mode and is never committed.",
-      "why": "Mixing copied internals, registry and path versions, sibling checkouts or vendored patches leaves a build nobody can reproduce, identify or move to another machine; in Rust, two versions of a library such as wgpu cannot exchange each other's types.",
+      "why": "Mixing copied internals, registry and path versions, sibling checkouts or vendored patches leaves a build nobody can reproduce, identify or move to another machine, and two versions of one library in a build generally cannot exchange each other's types (as with two wgpu versions in a Rust build).",
       "check": "The manifest pins a released tag or version, or a recorded snapshot from one tree at one revision with any selected patches; no path dependency is committed; the lockfile resolves one version of each type-sharing library.",
       "limits": null,
       "when": "Projects that consume shared libraries or frameworks also developed locally.",
@@ -7496,13 +7496,13 @@
     {
       "id": "cache-cleanup-is-authorized-listed-and-narrow",
       "theme": "git-and-machine",
-      "rule": "Never run cargo clean, git clean or a blind rm -rf of build directories, recordings or evidence as a fix or tidy-up; with the owner's word for exact paths, list and inspect them, delete only verified generated build output there, and never follow symlinks or junctions.",
+      "rule": "Never run a clean command (git clean, a build tool's clean such as cargo clean) or a blind recursive delete of build directories, recordings or evidence as a fix or tidy-up; with the owner's word for exact paths, list and inspect them, delete only verified generated build output there, and never follow symlinks or junctions.",
       "why": "Directories named target or build often also hold saved results, assets and cited evidence, and deleted run data cannot be recovered.",
       "check": "The exact paths and their contents are shown to the owner beforehand; afterwards the report gives what was removed, what remains, the git state and the change in actual free space, not summed file sizes.",
-      "limits": "A directory named target is not proof of disposability, and a size budget does not authorize deleting owner work; no drive-wide or name-glob deletion.",
+      "limits": "A directory named target or build is not proof of disposability, and a size budget does not authorize deleting owner work; no drive-wide or name-glob deletion.",
       "when": null,
       "triggers": [
-        "the disk is full and cargo clean looks like the fix",
+        "the disk is full and a build tool's clean command looks like the fix",
         "tidying up build directories",
         "deleting old build, probe or output folders",
         "about to run git clean",
@@ -7624,7 +7624,7 @@
     {
       "id": "justify-and-size-every-binary-before-committing",
       "theme": "git-and-machine",
-      "rule": "Before committing binaries, follow the repo's storage convention, state each binary's purpose and raw and compressed size, record bundle sizes, move to Git LFS when the agreed trigger fires, and never trim, split or relocate assets to dodge a size limit.",
+      "rule": "Before committing binaries, follow the repo's storage convention, state each binary's purpose and raw and compressed size, record bundle sizes, move to large-file storage (such as Git LFS) when the agreed trigger fires, and never trim, split or relocate assets to dodge a size limit.",
       "why": "Binary history is permanent and every clone pays for it, while workarounds for a size limit degrade the content or break its layout.",
       "check": "The report says what each binary is, why it must be in history and what it weighs; the README or NOTICE records each bundle's exact byte size; after an LFS migration the binaries are verified identical after checkout.",
       "limits": "If two files share most of their content, they are one file.",
@@ -7705,7 +7705,7 @@
       "why": "Build caches grow quietly until the disk fills, and huge file counts slow lookups long before the disk is full.",
       "check": "The report gives build-directory sizes, file counts and actual free space before and after; on growth it names the directory and artifact type that grew before building again, and gives logical size apart from the free-space change.",
       "limits": "A large inherited cache is a problem to inspect, not permission to grow it. Do not start a cache-management project, adopt another repo's thresholds as hard gates, or move the mess to another drive.",
-      "when": "Repos with large compiler caches, such as Rust/Cargo workspaces.",
+      "when": "Repos with large compiler or build caches.",
       "triggers": [
         "about to do a cold build, a full gate or add a build profile",
         "switching between local and pinned dependency mode",
@@ -7857,16 +7857,16 @@
       ]
     },
     {
-      "id": "run-sibling-python-without-writing-pycache",
+      "id": "run-other-repos-tools-without-writing-into-them",
       "theme": "git-and-machine",
-      "rule": "Run Python scripts that live in a repository this task does not own with python -B (or PYTHONDONTWRITEBYTECODE=1), so no __pycache__ is written into that checkout.",
-      "why": "Running or importing another repo's scripts normally writes __pycache__ directories into a checkout that is not yours, leaving untracked files in someone else's work.",
+      "rule": "Run tools that live in a repository this task does not own so they write nothing into that checkout (for Python, python -B or PYTHONDONTWRITEBYTECODE=1, so no __pycache__ appears).",
+      "why": "Running or importing another repo's code can write caches into a checkout that is not yours (Python writes __pycache__ by default), leaving untracked files in someone else's work.",
       "check": "git status in the other checkout shows no new untracked files after your run.",
       "limits": null,
-      "when": "Python tooling that lives in another repo.",
+      "when": "Tooling that lives in another repo.",
       "triggers": [
         "calling a script from ../another-repo",
-        "running Python that imports from another checkout",
+        "running or importing code from another checkout",
         "using another repo's tooling to stage or build something",
         "another checkout shows new untracked cache files after your run"
       ],
@@ -7893,9 +7893,9 @@
         "about to switch or create a branch in a shared checkout",
         "the working tree has files you did not create",
         "untracked samples or private photos are in the working tree",
-        "ran Python scripts inside the repo",
+        "ran scripts that write caches inside the repo",
         "a doc mixes your edits with others'",
-        "redirected output to nul from bash on Windows"
+        "redirected output to a null device the shell does not support (nul from bash on Windows)"
       ],
       "examples": [
         "Several agent sessions worked in one checkout, and creating a branch for one task moved another session off its branch.",
@@ -7942,14 +7942,14 @@
       "theme": "tooling",
       "rule": "Make scripted string-replacement edits fail loudly: use unique multi-line targets, assert each old string occurs exactly once before replacing, and re-read the file after any formatter run before the next edit.",
       "why": "Short targets match more than one place, free-hand replacements miss silently, and formatters reflow code so exact strings stop matching.",
-      "check": "Each replacement asserted count == 1; grep or git diff --stat afterwards shows only the intended lines; python -m py_compile passes after patching Python; an editor tool gets a fresh read after any shell edit.",
+      "check": "Each replacement asserted count == 1; grep or git diff --stat afterwards shows only the intended lines; the patched file still parses (the language's compile or syntax check); an editor tool gets a fresh read after any shell edit.",
       "limits": null,
       "when": null,
       "triggers": [
         "editing a large source file by string replacement",
         "patching a script of thousands of lines",
         "the edit target is a common one-liner such as an early return",
-        "ran cargo fmt or another formatter between scripted edits",
+        "ran a formatter between scripted edits",
         "an exact-string replace stopped matching",
         "checking that an automated edit landed where intended"
       ],
@@ -8020,21 +8020,21 @@
       ]
     },
     {
-      "id": "cargo-one-warm-target-and-lean-profiles",
+      "id": "build-in-the-existing-warm-profile-and-cache",
       "theme": "tooling",
-      "rule": "In Cargo workspaces, build, test and measure in the existing warm profile and the one shared target directory with the committed lean profiles; don't drop to a cold dev build, add profiles or target directories per probe or branch, or turn full debug info or incremental on globally.",
-      "why": "Each new profile or target directory is a cold rebuild of every dependency, and extra profiles and targets helped compiler caches grow to about 60 GiB and 21 GiB; a dev result is also not the build the owner runs.",
-      "check": "Commands name the workspace's profile and shared target directory; any profile or debug-info change comes with a disk measurement; full symbols are scoped to one named package with its expected footprint and a cleanup plan.",
-      "limits": "Never disable debug assertions, overflow checks, validation or tests to save time or space. Code whose optimised build has behaved differently from dev (for example GPU shader code) is tested in both profiles.",
-      "when": "Rust/Cargo workspaces.",
+      "rule": "Build, test and measure in the project's existing warm build profile and shared build directory (in Cargo, the one target directory and the committed lean profiles); do not drop to a cold debug build, add profiles or build directories per probe or branch, or turn heavy debug settings on globally.",
+      "why": "Each new profile or build directory is a cold rebuild of every dependency, and extra profiles and build directories helped compiler caches grow to about 60 GiB and 21 GiB; a debug result is also not the build the owner runs.",
+      "check": "Commands name the project's profile and shared build directory; any profile or debug-info change comes with a disk measurement; full symbols are scoped to one named package with its expected footprint and a cleanup plan.",
+      "limits": "Never disable debug assertions, overflow checks, validation or tests to save time or space. Code whose optimised build has behaved differently from the debug build (for example GPU shader code) is tested in both.",
+      "when": "Projects with expensive builds and large build caches.",
       "triggers": [
-        "running cargo test or clippy without the workspace's profile",
-        "creating a new target directory for an experiment",
-        "adding a Cargo profile for a probe, pin or branch",
+        "running tests or lints without the project's usual build profile",
+        "creating a new build directory for an experiment",
+        "adding a build profile for a probe, pin or branch",
         "a check triggers a cold full dependency rebuild",
         "turning on full debug symbols or incremental compilation for an investigation",
         "builds are filling the disk",
-        "editing Cargo profiles"
+        "editing build profiles"
       ],
       "examples": [],
       "strength": "owner-stated",
@@ -8074,11 +8074,11 @@
     {
       "id": "compare-only-compatible-platform-metadata-fields",
       "theme": "tooling",
-      "rule": "Don't assume same-named metadata fields mean the same thing across APIs or platforms: on Windows with CPython 3.12+, path stat ctime is creation time while fstat ctime is change time; compare only fields with the same meaning.",
+      "rule": "Don't assume same-named metadata fields mean the same thing across APIs or platforms; confirm each field's meaning on the target platform and compare only fields with the same meaning (on Windows under CPython 3.12+, path stat ctime is creation time while fstat ctime is change time).",
       "why": "API names do not guarantee identical semantics, and file-identity or change-detection code built on them fails only on some platforms.",
       "check": "A minimal reproduction confirms each compared field's meaning on the target platform.",
       "limits": null,
-      "when": "File metadata comparisons, especially Python on Windows.",
+      "when": "File metadata comparisons, especially across platforms.",
       "triggers": [
         "comparing path and descriptor stat results",
         "writing file-identity or change-detection code",
@@ -8121,16 +8121,16 @@
     {
       "id": "format-only-edited-first-party-files",
       "theme": "tooling",
-      "rule": "Run formatters only on the first-party files or packages you edited, never workspace-wide (cargo fmt --all): rustfmt on a crate root follows mod declarations, and workspace formatting reaches other apps and path dependencies.",
+      "rule": "Run formatters only on the first-party files you edited, never repo- or workspace-wide, and check what a formatter's scope follows (rustfmt on a crate root follows module declarations; a workspace-wide run reaches other apps and local path dependencies).",
       "why": "Formatting untouched files buries the real change in noise and edits code other packages or people own.",
       "check": "The diff contains only files you meant to change.",
       "limits": null,
-      "when": "Repos whose formatter can reach beyond the edited files, notably Rust/Cargo workspaces.",
+      "when": "Repos whose formatter can reach beyond the edited files.",
       "triggers": [
-        "about to run cargo fmt or rustfmt",
+        "about to run a formatter over a directory, package or workspace",
         "formatting after a small edit",
         "working with path dependencies on local checkouts",
-        "formatting code in a multi-app workspace",
+        "formatting code in a multi-app repo",
         "the diff contains files you did not mean to change"
       ],
       "examples": [
@@ -8143,18 +8143,18 @@
       ]
     },
     {
-      "id": "guard-rm-rf-variables",
+      "id": "guard-recursive-deletes-of-computed-paths",
       "theme": "tooling",
-      "rule": "Never run rm -rf on a bare variable; write \"${var:?}\" so an empty or unset variable aborts the command.",
-      "why": "An empty or unset variable silently changes which path rm -rf deletes.",
-      "check": "Every rm -rf over a computed path in the script uses the ${var:?} form.",
+      "rule": "Never run a recursive delete on a path built from a variable that may be empty or unset; make an empty value abort the command (in POSIX shells, rm -rf \"${var:?}\"; elsewhere, assert the path is non-empty first).",
+      "why": "An empty or unset variable silently changes which path a recursive delete removes.",
+      "check": "Every recursive delete over a computed path aborts on an empty value (the ${var:?} form in shell scripts).",
       "limits": null,
-      "when": "Bash and other POSIX shell scripts, including Git Bash.",
+      "when": null,
       "triggers": [
-        "deleting a directory whose path is held in a shell variable",
-        "writing a cleanup step in a shell script",
+        "deleting a directory whose path is held in a variable",
+        "writing a cleanup step in a script",
         "removing generated output from a script",
-        "scripting rm -rf over a computed path"
+        "scripting a recursive delete over a computed path"
       ],
       "examples": [],
       "strength": "advice",
@@ -8164,16 +8164,16 @@
       ]
     },
     {
-      "id": "never-chain-cargo-test-and-clippy",
+      "id": "run-each-check-as-its-own-command",
       "theme": "tooling",
-      "rule": "Run cargo test and cargo clippy as separate commands, one at a time, reading each result; never chain them in one command line.",
-      "why": "They are separate compiler configurations, so a chained run compiles everything twice and hides which step was slow or failed.",
+      "rule": "Run each verification step (tests, linter, type check, build) as its own command, one at a time, and read each result; never chain them into one command line.",
+      "why": "The steps often build under different configurations, so a chained run can compile everything twice, and it hides which step was slow or failed.",
       "check": "The verification log shows each command run on its own with its own duration and result.",
       "limits": null,
-      "when": "Rust/Cargo repos.",
+      "when": null,
       "triggers": [
-        "writing a verification or gate command line for a Rust repo",
-        "about to run cargo test && cargo clippy",
+        "writing a verification or gate command line",
+        "about to chain test and lint commands with && (such as cargo test && cargo clippy)",
         "verification is slow and it is unclear which step",
         "running the pre-PR checks"
       ],
@@ -8187,18 +8187,19 @@
       ]
     },
     {
-      "id": "no-python-o-for-assert-checks",
+      "id": "never-run-checks-in-a-mode-that-strips-assertions",
       "theme": "tooling",
-      "rule": "Run assertion-based Python checks with ordinary execution, never python -O or PYTHONOPTIMIZE, which strip assert statements so the checks pass silently.",
-      "why": "Under -O every assert is removed, so a gate built from asserts reports success without checking anything.",
-      "check": "Command lines that run check scripts have no -O flag, and the environment does not set PYTHONOPTIMIZE.",
+      "rule": "Run assertion-based checks in a mode that keeps assertions (Python without -O or PYTHONOPTIMIZE, C and C++ without NDEBUG, Java with -ea); a mode that strips them lets every check pass silently.",
+      "why": "With assertions stripped, a gate built from them reports success without checking anything.",
+      "check": "The command lines and build settings that run checks keep assertions on: no python -O, no PYTHONOPTIMIZE in the environment, no NDEBUG in the check build.",
       "limits": null,
       "when": null,
       "triggers": [
-        "running a Python verification or gate script",
-        "a Python check relies on assert statements",
-        "optimizing Python invocation flags",
-        "writing a command line that runs a check script"
+        "running a verification or gate script",
+        "a check relies on assert statements",
+        "optimising interpreter or build flags",
+        "writing a command line that runs a check script",
+        "running checks against a release build"
       ],
       "examples": [],
       "strength": "advice",
@@ -8210,15 +8211,15 @@
     {
       "id": "portable-scripts-one-platform-boundary",
       "theme": "tooling",
-      "rule": "Write launchers, scripts and config portably (path joins, the platform's executable suffix, relative paths, python3, bash 3.2 and POSIX forms; no drive paths, .exe assumptions, platform kill commands or GNU-only tools), with platform differences at one narrow boundary.",
+      "rule": "Write launchers, scripts and config portably, with platform differences at one narrow boundary: join paths, use the platform's executable suffix and relative paths, and avoid drive paths, platform kill commands and tools or flags only one platform has (in shell scripts, POSIX forms that bash 3.2 accepts and no GNU-only flags).",
       "why": "Platform-specific commands and paths leave scripts unusable elsewhere, and local absolute paths hide what a project really depends on.",
-      "check": "Each command is checked against the repo's portability notes before commit; sed -i, readlink -f, timeout, mapfile and gawk do not appear outside the platform boundary.",
-      "limits": "Inside a helper's Windows branch, one powershell.exe -NoProfile -Command line is acceptable where Git Bash lacks a command (a .ps1 file is not); machine paths in provenance records are historical facts, not configuration.",
+      "check": "Each command is checked against the repo's portability notes before commit; commands only one platform has (in shell scripts: sed -i, readlink -f, timeout, mapfile, gawk) appear only inside the platform boundary.",
+      "limits": "Inside the platform boundary a platform-specific command is fine; machine paths in provenance records are historical facts, not configuration.",
       "when": null,
       "triggers": [
         "writing a launcher or helper script",
-        "writing bash that must also run on macOS",
-        "using sed -i, readlink -f, timeout, mapfile or gawk",
+        "writing a shell script that must also run on macOS",
+        "using a command or flag only one platform's tools accept (such as sed -i or readlink -f)",
         "building a path with backslashes, a drive letter or .exe",
         "adding a path to config",
         "creating per-OS launcher scripts",
@@ -8234,19 +8235,19 @@
       ]
     },
     {
-      "id": "powershell-51-chain-with-exit-code-checks",
+      "id": "chain-commands-for-the-shell-that-runs-them",
       "theme": "tooling",
-      "rule": "In Windows PowerShell 5.1 never chain commands with &&; chain with an explicit exit-code check such as '; if ($LASTEXITCODE -eq 0) { ... }' or '; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }'.",
-      "why": "Windows PowerShell 5.1 rejects && with a parse error, so bash habits fail there.",
-      "check": "Multi-step command lines for PowerShell 5.1 contain no && or ||, and each native command's exit code is checked before the next one runs.",
+      "rule": "Chain commands in the syntax of the shell that will actually run them, checking each command's exit status before the next (Windows PowerShell 5.1 rejects && and ||: chain there with '; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }').",
+      "why": "Shells differ in chaining syntax and failure behaviour: Windows PowerShell 5.1 rejects && with a parse error, so habits from bash fail there.",
+      "check": "Multi-step command lines use syntax the target shell accepts (no && or || for Windows PowerShell 5.1), and each native command's exit code is checked before the next one runs.",
       "limits": null,
-      "when": "Windows PowerShell 5.1 shells.",
+      "when": null,
       "triggers": [
-        "chaining a build and a run command in PowerShell",
-        "writing a multi-step command line for Windows",
-        "chaining cargo build and test commands on Windows",
+        "writing a multi-step command line",
+        "chaining a build and a run command on Windows",
         "a command fails with a parser error at &&",
-        "copying a bash one-liner into PowerShell"
+        "copying a one-liner from one shell into another",
+        "not sure which shell or version will run the command"
       ],
       "examples": [],
       "strength": "incident-backed",
@@ -8284,15 +8285,15 @@
     {
       "id": "preserve-bytes-when-scripts-write-text",
       "theme": "tooling",
-      "rule": "When a script writes text files, set UTF-8 explicitly, keep each file's line endings, never rewrite with Windows PowerShell's Set-Content -Encoding utf8 (it adds a BOM), build Windows paths with raw strings or chr(92), and scan the output for control characters.",
+      "rule": "When a script writes text files, set UTF-8 explicitly, keep each file's line endings, avoid writers that add a BOM (such as Windows PowerShell's Set-Content -Encoding utf8), write backslash paths as raw or escaped strings, and scan the output for control characters.",
       "why": "Default encodings and newline handling differ by platform, so a small scripted edit can change every byte of a file or plant invisible characters.",
       "check": "git diff --stat after the scripted write shows only the intended lines, and a scan of the written files finds no control characters or BOM.",
       "limits": null,
       "when": "Scripts that write text files, especially on Windows.",
       "triggers": [
-        "rewriting source files from Python on Windows",
+        "rewriting source files from a script on Windows",
         "editing CRLF files with a script",
-        "rewriting a file from PowerShell",
+        "rewriting a file from a shell command",
         "writing Windows paths into generated docs or code",
         "about to commit text a script generated",
         "git diff shows the whole file changed after a small scripted edit"
@@ -8361,15 +8362,15 @@
     {
       "id": "rebuild-the-binary-after-editing-embedded-files",
       "theme": "tooling",
-      "rule": "After editing a file the program embeds at compile time (include_str! or include_bytes! in Rust), rebuild the exact binary and profile you will launch; cargo test alone does not refresh that executable.",
+      "rule": "After editing a file the build embeds or bundles into the program (compile-time includes such as Rust's include_str!, generated code, bundled assets), rebuild the exact binary or bundle you will launch; running the tests does not refresh that executable.",
       "why": "Output from a stale executable shows the old embedded content, so a change looks like it did nothing or a fix looks broken.",
       "check": "The binary that ran was rebuilt after the last edit to any embedded file, as its build log or timestamp shows.",
       "limits": null,
-      "when": "Programs that embed files at compile time, such as Rust shaders loaded with include_str!.",
+      "when": "Programs that embed or bundle files at build time.",
       "triggers": [
-        "edited a shader or data file embedded with include_str!",
-        "screenshots or output do not reflect an embedded-file change",
-        "ran cargo test and then launched the app",
+        "edited a shader, template or data file the build embeds",
+        "output does not reflect an embedded-file change",
+        "ran the tests and then launched the app",
         "testing an embedded-file change through the running app"
       ],
       "examples": [],
@@ -8433,14 +8434,14 @@
     {
       "id": "retry-only-atomic-replace-on-windows",
       "theme": "tooling",
-      "rule": "On Windows, retry only the atomic replace step (os.replace or its equivalent) with bounded backoff for known sharing-violation and access-denied errors, keep the temporary file during retries, and never delete or truncate the destination as a fallback.",
-      "why": "os.replace can fail transiently with sharing errors on Windows even when permissions and attributes are correct, and deleting or truncating the destination to force it through can leave no good copy at all.",
+      "rule": "On Windows, retry only the atomic replace step (os.replace in Python, or the platform's equivalent) with bounded backoff for known sharing-violation and access-denied errors, keep the temporary file during retries, and never delete or truncate the destination as a fallback.",
+      "why": "An atomic replace can fail transiently with sharing errors on Windows even when permissions and attributes are correct, and deleting or truncating the destination to force it through can leave no good copy at all.",
       "check": "The write path retries only the replace with a bounded attempt count, the temporary file survives until success, and no code path removes or truncates the destination first.",
       "limits": null,
       "when": "Writing files atomically on Windows.",
       "triggers": [
         "writing files atomically on Windows",
-        "os.replace raises a sharing violation or access denied",
+        "the atomic replace fails with a sharing violation or access denied",
         "publishing files that other processes may be reading",
         "tempted to delete the destination before replacing it"
       ],
@@ -8452,32 +8453,9 @@
       ]
     },
     {
-      "id": "run-python-from-powershell-via-here-string",
-      "theme": "tooling",
-      "rule": "From PowerShell, run Python snippets through a single-quoted here-string piped to python (@' ... '@ | python -) or a scratch .py file, never inline python -c with escaped quotes, and pass -B so __pycache__ stays out of the repo.",
-      "why": "Inline python -c snippets with escaped quotes repeatedly failed in PowerShell until switched to single-quoted here-strings, and Python without -B writes __pycache__ into the repo's script folders.",
-      "check": "Snippets ran from a here-string or a file, and no __pycache__ folder appears in git status.",
-      "limits": "Patch scripts that edit files go in a scratch .py file, not a here-string.",
-      "when": "Windows PowerShell sessions.",
-      "triggers": [
-        "running an inline Python snippet from PowerShell",
-        "a python -c command fails with quoting errors",
-        "running repo Python scripts on Windows",
-        "__pycache__ folders appear under scripts/ or tools/"
-      ],
-      "examples": [],
-      "strength": "incident-backed",
-      "related": [
-        "run-sibling-python-without-writing-pycache"
-      ],
-      "sources": [
-        "run-python-from-powershell-via-here-string"
-      ]
-    },
-    {
       "id": "serialize-contending-builds-and-time-runs-alone",
       "theme": "tooling",
-      "rule": "When builds share one machine (yours, several agents' or a child's), run builds that contend for one lock or cache, such as a Cargo workspace, one at a time across every agent, and every timing or benchmark run alone on an idle machine; lock contention is an orchestration error, not a test failure.",
+      "rule": "When builds share one machine (yours, several agents' or a child's), run builds that contend for one lock or cache (such as a Cargo target directory) one at a time across every agent, and every timing or benchmark run alone on an idle machine; lock contention is an orchestration error, not a test failure.",
       "why": "Parallel builds fight over the build-directory lock and look like test failures, and overlapping CPU or GPU work starves the program being measured.",
       "check": "Running processes were checked before each build and each timing run; no two builds of the same workspace overlapped, including across subagents; every timing number came from a run alone on an idle, warmed machine; every wait had a bounded timeout.",
       "limits": "Functional checks that produce no timing numbers may overlap; a deliberately chosen side-by-side comparison is one coordinated workload; heavy GPU jobs stay one at a time; inspect a hang instead of raising the timeout.",
@@ -8582,28 +8560,32 @@
       ]
     },
     {
-      "id": "write-patch-scripts-to-files-not-heredocs",
+      "id": "run-multi-line-code-from-a-file",
       "theme": "tooling",
-      "rule": "Write patch scripts to a file (with the editor tool or in a scratch directory) and run it; never embed them in a shell heredoc.",
-      "why": "Heredocs break on apostrophes and quoting and mangle backslashes, so patch scripts in them repeatedly fail or write the wrong text.",
-      "check": "The patch ran from a script file, and git diff shows only the intended lines.",
-      "limits": "Making the edit directly with the editor tool is the other sound option; the rule is against heredocs, not against scripted edits.",
-      "when": "Applying scripted edits from a shell (bash, Git Bash or PowerShell).",
+      "rule": "Put multi-line or quote-heavy code you run through a shell, and every patch script, in a scratch file and run that file; never pass it inline to an interpreter (-c, -e) with escaped quotes or embed a patch script in a heredoc, and keep single-quoted here-strings for short read-only snippets.",
+      "why": "Shell quoting garbles embedded code: inline python -c snippets with escaped quotes failed repeatedly in PowerShell, and heredocs mangled backslashes and quotes in patch scripts five times, so they failed or wrote the wrong text.",
+      "check": "Patch scripts ran from a file, snippets from a file or a single-quoted here-string, and git diff shows only the intended lines.",
+      "limits": "Making the edit directly with an editor tool is the other sound option; the rule is against code inside shell strings, not against scripted edits.",
+      "when": "Running code or scripted edits from a shell (bash, Git Bash, PowerShell).",
       "triggers": [
-        "patching source files with an inline Python script from bash",
-        "a patch script contains \\u escapes, quoted strings or Windows paths",
+        "patching source files with an inline script from a shell",
+        "a script contains \\u escapes, quoted strings or Windows paths",
         "running a long multi-line edit through a heredoc",
+        "an inline -c or -e command fails with quoting errors",
         "a heredoc-driven edit failed to parse or wrote the wrong text",
-        "batch-editing a large script from the shell"
+        "batch-editing a large file from the shell"
       ],
       "examples": [
         "A long Python edit embedded in a bash heredoc broke on quoting.",
         "Shell heredocs mangled backslashes (\\u{..} escapes, \\\") in patch scripts five times."
       ],
       "strength": "incident-backed",
-      "related": [],
+      "related": [
+        "run-other-repos-tools-without-writing-into-them"
+      ],
       "sources": [
-        "write-patch-scripts-to-files-not-heredocs"
+        "write-patch-scripts-to-files-not-heredocs",
+        "run-python-from-powershell-via-here-string"
       ]
     },
     {
@@ -8617,7 +8599,7 @@
       "triggers": [
         "writing a gate script or helper on one OS",
         "writing a handoff with commands",
-        "about to write 'in Git Bash' or 'stop if the machine is not Windows'",
+        "about to write a platform-only instruction (such as 'in Git Bash' or 'stop if the machine is not Windows')",
         "claiming cross-platform support",
         "code compiles for another backend but was never run there",
         "making a run on all platforms a condition of finishing"
@@ -9339,7 +9321,7 @@
       ],
       "strength": "incident-backed",
       "related": [
-        "cargo-one-warm-target-and-lean-profiles"
+        "build-in-the-existing-warm-profile-and-cache"
       ],
       "sources": [
         "run-gpu-shader-tests-in-the-optimised-profile-too"
@@ -9356,7 +9338,7 @@
       "triggers": [
         "writing browser smoke tests for a static site",
         "ES modules fail to load in tests but work in development",
-        "serving a build with python -m http.server or another generic server",
+        "serving a build with a generic static server (such as python -m http.server)",
         "the browser rejects scripts despite HTTP 200"
       ],
       "examples": [
@@ -10042,7 +10024,7 @@
       "strength": "incident-backed",
       "related": [
         "check-the-witness-is-valid-for-this-build-and-mode",
-        "cargo-one-warm-target-and-lean-profiles",
+        "build-in-the-existing-warm-profile-and-cache",
         "measure-performance-on-the-exact-build-before-showing"
       ],
       "sources": [
@@ -10502,7 +10484,7 @@
       "theme": "data-pipelines",
       "rule": "Assert source format assumptions explicitly (index base, axis order, nodata or sentinel values, bit depth, channels) from the format's own label or spec, and check what each reader or transform does to them, instead of trusting library defaults.",
       "why": "Readers and transforms apply defaults that silently change the data: a wrong index base tore a mesh, a tolerant image reader corrupted millions of elevation samples, and a resize zeroed colour channels.",
-      "check": "Explicit assertions after loading, such as min index == 0 and max index == vertex count − 1; nodata masked before resampling; bit depth and channel count checked; with Pillow, RGBA or LA images whose channels hold independent data are resized one band at a time.",
+      "check": "Explicit assertions after loading, such as min index == 0 and max index == vertex count − 1; nodata masked before resampling; bit depth and channel count checked; images whose channels hold independent data are resized one band at a time where the library resizes channels jointly (as Pillow does for RGBA and LA).",
       "limits": null,
       "when": null,
       "triggers": [
@@ -11574,18 +11556,18 @@
       ]
     },
     {
-      "id": "strict-serde-tagged-enums-use-empty-struct-variants",
+      "id": "test-that-strict-decoding-rejects-unknown-fields",
       "theme": "state-and-protocols",
-      "rule": "For internally tagged Serde enums with deny_unknown_fields, use empty struct variants (Manual {}) instead of unit variants, and keep a test that an extra field is rejected when upgrading Serde.",
-      "why": "Under Serde 1.0.229, internally tagged unit variants accepted extra fields despite the enum-level strictness annotation, so a strict wire or config format silently was not strict.",
+      "rule": "For a strict wire or config format, keep a test that sends each message variant with an extra field and asserts it is rejected, and rerun it when upgrading the serialization library; a strictness setting may not apply to every variant shape.",
+      "why": "Under one library version (Rust's Serde 1.0.229), internally tagged unit variants accepted extra fields despite the enum-level deny_unknown_fields annotation, so a strict format silently was not strict; empty struct variants (Manual {}) restored the check.",
       "check": "A test sends each variant with an extra field and asserts it is rejected.",
-      "limits": "Do not assume the observation holds for every enum representation or Serde version; test the one you use.",
-      "when": "Rust code using Serde internally tagged enums for strict formats.",
+      "limits": "Do not assume the observation holds for every representation or library version; test the one you use.",
+      "when": "Strict wire or config formats decoded by a serialization library.",
       "triggers": [
-        "defining a strict internally tagged enum for a wire or config format",
-        "relying on deny_unknown_fields on a tagged enum",
-        "upgrading Serde",
-        "an extra field is accepted by a strict enum"
+        "defining a strict tagged union for a wire or config format",
+        "relying on a deny-unknown-fields option",
+        "upgrading the serialization library",
+        "an extra field is accepted by a strict format"
       ],
       "examples": [],
       "strength": "incident-backed",

@@ -42,7 +42,7 @@ Technique for particular kinds of work.
 
 | Theme | Covers | Lessons |
 | --- | --- | --- |
-| [Shells, scripts and builds](tooling.md) | Shell and scripting traps, scripted edits, builds and caches, cross-platform scripts. | 28 |
+| [Shells, scripts and builds](tooling.md) | Shell and scripting traps, scripted edits, builds and caches, cross-platform scripts. | 27 |
 | [Tests and automation](testing.md) | Writing tests that can fail, oracles, controls and fixtures, driving automation through the real input path. | 36 |
 | [Performance measurement and optimisation](performance.md) | Reproducing a slowdown, measuring on matched workloads in the right build, ranking costs, judging an optimisation. | 34 |
 | [Data import, conversion and pipelines](data-pipelines.md) | Auditing sources, piloting before bulk runs, verifying the produced file, provenance and reproducible generation. | 25 |

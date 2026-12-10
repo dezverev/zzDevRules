@@ -4,7 +4,7 @@
 
 **Why:** Readers and transforms apply defaults that silently change the data: a wrong index base tore a mesh, a tolerant image reader corrupted millions of elevation samples, and a resize zeroed colour channels.
 
-**Check:** Explicit assertions after loading, such as min index == 0 and max index == vertex count − 1; nodata masked before resampling; bit depth and channel count checked; with Pillow, RGBA or LA images whose channels hold independent data are resized one band at a time.
+**Check:** Explicit assertions after loading, such as min index == 0 and max index == vertex count − 1; nodata masked before resampling; bit depth and channel count checked; images whose channels hold independent data are resized one band at a time where the library resizes channels jointly (as Pillow does for RGBA and LA).
 
 **Triggers:** loading scientific, survey or geometry data; reading an image or raster with a general-purpose library; downsampling data that has nodata or sentinel values; resizing RGBA or LA images whose channels hold data such as normals or masks; an index, axis or unit convention is assumed rather than read; a file fails to open in one viewer but loads in another
 

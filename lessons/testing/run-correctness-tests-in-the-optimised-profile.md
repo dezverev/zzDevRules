@@ -12,7 +12,7 @@
 
 **Triggers:** tests pass in the debug build; the optimised build behaves differently from the debug build; choosing which build profile to run tests in; replacing a guarded access with unchecked indexing; code relies on debug-only assertions or overflow checks
 
-**Related:** [cargo-one-warm-target-and-lean-profiles](../tooling/cargo-one-warm-target-and-lean-profiles.md)
+**Related:** [build-in-the-existing-warm-profile-and-cache](../tooling/build-in-the-existing-warm-profile-and-cache.md)
 
 **Theme:** [Tests and automation](../../index/testing.md) · **Kind:** craft · **Strength:** incident-backed
 

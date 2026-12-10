@@ -2,7 +2,7 @@
 
 **Rule:** Make committed builds pin released versions of shared dependencies with a coherent lockfile and one version of any library whose types cross between packages; building against a sibling checkout through a path dependency is local mode and is never committed.
 
-**Why:** Mixing copied internals, registry and path versions, sibling checkouts or vendored patches leaves a build nobody can reproduce, identify or move to another machine; in Rust, two versions of a library such as wgpu cannot exchange each other's types.
+**Why:** Mixing copied internals, registry and path versions, sibling checkouts or vendored patches leaves a build nobody can reproduce, identify or move to another machine, and two versions of one library in a build generally cannot exchange each other's types (as with two wgpu versions in a Rust build).
 
 **Check:** The manifest pins a released tag or version, or a recorded snapshot from one tree at one revision with any selected patches; no path dependency is committed; the lockfile resolves one version of each type-sharing library.
 

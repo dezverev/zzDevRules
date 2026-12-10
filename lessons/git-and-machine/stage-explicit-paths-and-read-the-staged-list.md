@@ -8,7 +8,7 @@
 
 **Limits:** Never blanket-add, reset, or stash and drop unrelated work. In a checkout other sessions share, switching or creating a branch moves them too.
 
-**Triggers:** about to commit; about to switch or create a branch in a shared checkout; the working tree has files you did not create; untracked samples or private photos are in the working tree; ran Python scripts inside the repo; a doc mixes your edits with others'; redirected output to nul from bash on Windows
+**Triggers:** about to commit; about to switch or create a branch in a shared checkout; the working tree has files you did not create; untracked samples or private photos are in the working tree; ran scripts that write caches inside the repo; a doc mixes your edits with others'; redirected output to a null device the shell does not support (nul from bash on Windows)
 
 **Theme:** [Git, repo hygiene and the owner's machine](../../index/git-and-machine.md) · **Kind:** conduct · **Strength:** incident-backed
 
