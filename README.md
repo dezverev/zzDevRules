@@ -11,25 +11,16 @@ maintainer, a product owner.
 
 ## Use it in your repo
 
-Clone it next to the repo you work in:
-
-```sh
-git clone https://github.com/dezverev/zzDevRules.git ../zzDevRules
-```
-
-and point your agent instructions (`AGENTS.md`, `CLAUDE.md` or equivalent) at it, for example:
-
-```md
-Read ../zzDevRules/RULES.md at the start of every session and again after every context compaction.
-Before each task, look up the lessons for it in ../zzDevRules/index/README.md and read the ones whose
-triggers match the task; look again when the task moves into a new kind of work.
-```
+**[howtoconsumethis.md](howtoconsumethis.md)** walks through it: clone this repo next to yours, load `RULES.md` every
+session, and add a dedicated read-only subagent (and optionally a skill) that looks up the lessons for each task. The
+subagent and skill are ready to copy.
 
 Everything is plain markdown with relative links, so a person, an agent or a read-only helper your repo sets up can
 navigate it with nothing more than read and search. Rules that belong to your project stay in your own `AGENTS.md`.
 
 ## What is in it
 
+- **[howtoconsumethis.md](howtoconsumethis.md)**: how to wire it into your repo, with a reader subagent and skill.
 - **[RULES.md](RULES.md)**: the short set to load every session, each rule linked to its full lesson.
 - **[index/README.md](index/README.md)**: how to find the lessons for a task, and the theme map.
   `index/<theme>.md` lists every lesson in a theme with its rule, its When condition and its triggers.
