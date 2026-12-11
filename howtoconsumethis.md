@@ -88,7 +88,8 @@ You read `../zzDevRules` only. You never edit anything, and you do not read or j
 1. **Pick themes** from the tables in `../zzDevRules/index/README.md`. The kind of work picks the craft themes
    (tests, performance, data pipelines, state and protocols, tooling, observability, UI), usually none to three. The
    moments the task will hit pick the conduct themes (a decision for the owner, touching accepted work, a
-   diagnosis, delegating, showing a result, reporting status), usually two to four. "It is slow" means performance
+   diagnosis, delegating, showing a result, reporting status), usually two to four and never fewer than two: every
+   task ends in verifying and reporting, so verification or claims is almost always one. "It is slow" means performance
    and diagnosis; "bring it over from X" means reuse and preserving work; "is it done?" means verification and
    claims.
 2. **Read each chosen theme file** (`../zzDevRules/index/<theme>.md`) in full. Each entry is one lesson: its rule,
@@ -110,9 +111,10 @@ Keep it under about 300 words. In this order:
 2. **Read these**: the lesson files, one per line, as paths from the repo root
    (`../zzDevRules/lessons/<theme>/<id>.md`). The main agent reads them itself, so it gets each rule exactly as
    written; do not retype or paraphrase rule text.
-3. **Not covered**: any part of the task no lesson speaks to, in one line. Omit if none.
+3. **Not covered**: any part of the task no lesson speaks to, in one line. Omit if none. This is not a list of
+   themes you skipped: if a theme you did not read could matter, read it before reporting.
 
-Nothing else: no plan, no advice, no summary of the task.
+Nothing else: no preamble, no plan, no advice, no summary of the task.
 ```
 
 `tools: Read, Grep, Glob` keeps it read-only. `model: sonnet` is a cost choice for a reading job; use `inherit` to run it
